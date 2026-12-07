@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X, Sparkles, Loader2 } from 'lucide-react';
 import { FormData } from './InputSection';
@@ -113,6 +113,14 @@ export function AIModal({ open, onOpenChange, currentFormData, onGenerate }: AIM
               <textarea
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
+                onKeyDown={(e: KeyboardEvent<HTMLTextAreaElement>) => {
+                  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    if (!isGenerating && userInput.trim()) {
+                      void handleGenerate();
+                    }
+                  }
+                }}
                 placeholder="e.g., 'This is a portfolio website built with Next.js and TypeScript. It has dark mode, smooth animations, and is deployed on Vercel.'"
                 rows={6}
                 className="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent outline-none transition-colors text-slate-900 dark:text-white resize-none"
